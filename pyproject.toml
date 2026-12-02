@@ -1,0 +1,27 @@
+[project]
+name = "deribit-price-tracker"
+version = "1.0.0"
+description = "Collect Deribit index prices and serve their history"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.12,<4",
+    "celery>=5.5,<6",
+    "fastapi>=0.116,<1",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic>=2.11,<3",
+    "sqlalchemy>=2.0,<2.1",
+    "uvicorn>=0.35,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2,<3",
+    "pytest>=8.4,<10",
+    "ruff>=0.12,<1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
